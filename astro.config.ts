@@ -4,6 +4,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { rehypePrettyCode } from "rehype-pretty-code";
+import { rehypeYouTube } from "./src/lib/rehype-youtube";
 import { transformerCopyButton } from "@rehype-pretty/transformers";
 import partytown from "@astrojs/partytown";
 import node from "@astrojs/node";
@@ -74,6 +75,7 @@ export default defineConfig({
       }
     },
     rehypePlugins: [
+      rehypeYouTube,
       [
         rehypePrettyCode,
         {
