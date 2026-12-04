@@ -1,6 +1,7 @@
 ---
 import Root from "./Root.astro";
 import NoteToc from "@/components/NoteToc.astro";
+import NoteShare from "@/components/NoteShare.astro";
 import { noteModalTransition } from "@/lib/transitions";
 import { formatNoteDate, slugifyTag } from "@/utils/notes";
 import type { CollectionEntry } from "astro:content";
@@ -47,16 +48,19 @@ const breadcrumbSchema = {
 };
 ---
 
-<Root title={`${title} · Notas`} description={description} mainAnimate={noteModalTransition}>
+<Root title={`${title} · Notas`} description={description} image={cover || undefined} mainAnimate={noteModalTransition}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
 
   <NoteToc headings={headings} />
 
-  <article
-    class="note-sheet relative w-full max-w-7xl mx-auto mt-24 sm:mt-28 mb-16 rounded-4xl bg-background/20 backdrop-blur-2xl overflow-hidden transition-colors duration-200 border border-white/80 shadow-[1px_1px_87px_4px_color-mix(in_srgb,var(--color-primary)_10%,transparent)]"
-    aria-labelledby="note-title"
-  >
+  <div class="relative w-full max-w-7xl mx-auto lg:pl-16">
+    <NoteShare title={title} description={description} url={canonicalURL} mode="float" />
+
+    <article
+      class="note-sheet relative w-full mx-auto mt-24 sm:mt-28 mb-16 rounded-4xl bg-background/20 backdrop-blur-2xl overflow-hidden transition-colors duration-200 border border-white/80 shadow-[1px_1px_87px_4px_color-mix(in_srgb,var(--color-primary)_10%,transparent)]"
+      aria-labelledby="note-title"
+    >
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/60 to-transparent"></div>
     <div class="absolute -top-20 -right-20 w-200 h-200 bg-primary/5 z-0 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -113,6 +117,7 @@ const breadcrumbSchema = {
             </div>
           )
         }
+        <NoteShare title={title} description={description} url={canonicalURL} mode="inline" />
       </header>
 
       <div class="px-8 pb-16 sm:px-16 sm:pb-20">
@@ -135,6 +140,7 @@ const breadcrumbSchema = {
       </div>
     </div>
   </article>
+  </div>
 </Root>
 
 <script>
