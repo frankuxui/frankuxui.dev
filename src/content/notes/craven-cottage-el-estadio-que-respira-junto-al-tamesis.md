@@ -7,7 +7,7 @@ accentColor: "#1a1a2e"
 thumbnail: "/notes/estatua-de-johnny-haynes-en-craven-cottage.webp"
 cover: "/notes/craven-cottage-es-el-estadio-historico-del-fulham-fc.webp"
 tags: ["viajes", "londres", "fútbol", "fulham", "estadios", "historia", "inglaterra", "premier league"]
-draft: true
+draft: false
 ---
 
 Hay estadios que se llenan y estadios que te llenan. Craven Cottage es de los segundos. Llegué un sábado 7 de noviembre caminando desde Putney Bridge, con ese frío londinense que no golpea sino que se instala, y antes de ver el estadio ya lo sentí: el murmullo de la gente mezclándose con el sonido del río, los bufandas blancas del Fulham moviéndose entre los árboles de Bishops Park, el olor a fish and chips saliendo de los puestos callejeros. No era solo un partido de fútbol. Era un barrio entero preparándose para su ritual semanal.
